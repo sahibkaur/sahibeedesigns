@@ -106,22 +106,31 @@ i,em{font-style:normal}
 .card.feature .shot{aspect-ratio:16/8;max-width:920px;width:100%;margin-inline:auto}
 .card .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .card:hover .shot{transform:translateY(-6px)}
+/* a card left alone on the last row stretches across, so the grid never ends on a gap */
+.grid .card:not(.feature):last-child:nth-child(even){grid-column:1/-1}
+.grid .card:not(.feature):last-child:nth-child(even) .shot{aspect-ratio:16/8;max-width:920px;width:100%;margin-inline:auto}
 
 /* Doodles: a paper-toned room for the drawings */
 .paper{background:var(--paper)}
-.dotw{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;margin-bottom:clamp(48px,6vw,72px)}
-.dotw .frame{grid-column:1/span 5;aspect-ratio:4/5;overflow:hidden;border-radius:20px;background:#ECE8E0}
-.dotw .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;pointer-events:none}
-.dotw .txt{grid-column:7/span 5}
 .label{font-size:var(--t-label);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
-.dotw h3{font-size:var(--t-h2);font-weight:700;letter-spacing:-.015em;line-height:1.15;color:var(--ink);margin-top:12px}
-.dotw p.d{color:var(--muted);margin-top:12px;max-width:28em}
-.dotw a{display:inline-block;margin-top:22px;font-size:var(--t-small);font-weight:500;color:var(--ink)}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
 .gallery .frame{aspect-ratio:4/5;overflow:hidden;border-radius:16px;background:#ECE8E0}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .gallery a:hover img{transform:scale(1.03)}
 .gallery .cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:var(--t-small);color:var(--ink)}
+/* 100 Doodles, 100 Places: an ongoing series with a progress bar */
+.series-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.series-head .count{font-size:var(--t-small);color:var(--muted)}
+.series-head .count b{font-weight:700;color:var(--ink)}
+.series p.d{color:var(--muted);max-width:36em;margin-top:8px}
+.bar{height:6px;border-radius:99px;background:#E7E2D8;margin:16px 0 clamp(24px,3vw,32px);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:inherit}
+.gallery figure{margin:0}
+.gallery.wide3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery.wide3 .frame{aspect-ratio:4/3}
+.gallery figure img{pointer-events:none}
+.dh{font-size:var(--t-h3);font-weight:700;letter-spacing:-.01em;color:var(--ink);margin:clamp(56px,7vw,88px) 0 clamp(20px,3vw,28px)}
+@media (max-width:900px){.gallery.wide3{grid-template-columns:1fr}}
 .gallery .cap .go{color:var(--muted);opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s}
 .gallery a:hover .cap .go,.gallery a:focus-visible .cap .go{opacity:1;transform:none}
 .more{margin-top:clamp(28px,4vw,44px);text-align:center}
@@ -144,19 +153,34 @@ i,em{font-style:normal}
 .skills li::before{content:counter(sk,decimal-leading-zero);font-size:var(--t-label);color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
 
 /* About: highlights and CV */
-.wins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(48px,6vw,72px);padding-block:28px;border-block:1px solid var(--line)}
+/* About: how I work, three short principles */
+/* How I work: four cards, a small line drawing on top and the words below */
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.how article{background:var(--wash);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.how .art{height:clamp(120px,11vw,150px);display:grid;place-items:center;background:var(--paper)}
+.how .art svg{width:88px;height:88px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.how .art .g{fill:var(--gold);stroke:none}
+.how .txt{padding:22px 24px 26px}
+.how h3{font-size:var(--t-body);font-weight:700;color:var(--ink)}
+.how p{font-size:15px;line-height:1.55;color:var(--muted);margin-top:8px}
+@media (max-width:900px){.how,.wins{grid-template-columns:repeat(2,minmax(0,1fr))}.cv{flex-direction:column;align-items:flex-start}}
+@media (max-width:560px){.how{grid-template-columns:1fr}}
+.wins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.wins>div{background:var(--wash);border-radius:20px;padding:clamp(22px,2.4vw,30px)}
 .wins b{display:block;font-size:var(--t-h2);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--teal)}
 .wins span{display:block;font-size:var(--t-small);color:var(--muted);margin-top:8px;max-width:22ch;line-height:1.5}
-.cv{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-top:clamp(32px,4vw,48px)}
+#about .about{margin-top:clamp(56px,7vw,88px)}
+.cv{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:16px;background:var(--wash);border-radius:20px;padding:clamp(24px,3vw,36px)}
 .cv p{font-size:var(--t-body);line-height:1.6;color:var(--muted);max-width:40em}
 .cv p b{font-weight:500;color:var(--ink)}
-.cvlink{flex:none;font-size:var(--t-small);font-weight:500;color:var(--ink)}
+.cv .btn{flex:none}
 @media (max-width:900px){.wins{grid-template-columns:repeat(2,minmax(0,1fr))}.cv{flex-direction:column;align-items:flex-start}}
 
 /* Contact */
 .contact h2{font-size:var(--t-h2);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink);max-width:14ch}
 .contact .cintro p{color:var(--muted);margin-top:14px;max-width:24em}
-.cgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.cgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start;background:var(--wash);border-radius:24px;padding:clamp(24px,4vw,48px)}
+.cgrid .cform,.cgrid .thanks{background:#fff;border-radius:20px;padding:clamp(22px,3vw,36px)}
 .cintro{grid-column:1/span 4}
 .cintro .socials{justify-content:flex-start;margin-top:12px;gap:8px 22px}
 .cbox{grid-column:6/span 7}
@@ -215,8 +239,8 @@ footer{border-top:1px solid var(--line);overflow:hidden}
   .links{display:none}
   .grid{grid-template-columns:1fr}
   .card.feature .shot{aspect-ratio:16/10}
-  .dotw .frame,.dotw .txt,.portrait,.bio{grid-column:1/-1}
-  .dotw .frame,.portrait{max-width:440px}
+  .portrait,.bio{grid-column:1/-1}
+  .portrait{max-width:440px}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fmeta{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -265,7 +289,7 @@ html.is-loading .flight *{animation-play-state:paused}
 <div class="nav-wrap" id="nav">
   <nav class="pill" aria-label="Main">
     <a class="me" href="#top"><img src="/assets/avatar.jpg" alt="" width="42" height="42" draggable="false" oncontextmenu="return false"><span>Sahib Kaur</span></a>
-    <div class="links"><a href="#work">Work</a><a href="#doodles">Doodles</a><a href="#about">About</a><a href="/blog.html">Blog</a></div>
+    <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#doodles">Doodles</a><a href="/blog.html">Blog</a></div>
     <a class="cta" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21.5l-4-8.1-8.1-4z"/></svg>Contact me</a>
   </nav>
 </div>
@@ -293,60 +317,19 @@ html.is-loading .flight *{animation-play-state:paused}
       <h3>Narrilo</h3><p class="tags">Website <b>·</b> Where luxury meets artistry</p>
       <div class="shot"><img src="https://cdn.dribbble.com/userupload/47711431/file/still-60181f8c04b9a1f99db718f5f1e96785.png?resize=1600x1200" alt="Narrilo website" loading="lazy"></div>
     </a>
-    <a class="card" href="https://dribbble.com/shots/26142251-A-calming-meditation-app-design" target="_blank" rel="noopener">
-      <h3>Pause</h3><p class="tags">Mobile app <b>·</b> Meditation and calm</p>
-      <div class="shot"><img src="https://cdn.dribbble.com/userupload/43682118/file/original-f4cc7063d0811407d1a6e2540494c583.png?resize=1600x1200" alt="Pause meditation app screens" loading="lazy"></div>
-    </a>
-    <a class="card" href="https://dribbble.com/shots/26282523-Dog-Shelter-Landing-Page" target="_blank" rel="noopener">
-      <h3>Dog Shelter</h3><p class="tags">Landing page <b>·</b> For a dog shelter</p>
-      <div class="shot"><img src="https://cdn.dribbble.com/userupload/44126248/file/original-d8abb1cde4e12fb384b51b164596623f.png?resize=1600x1200" alt="Dog shelter landing page" loading="lazy"></div>
-    </a>
-    <a class="card" href="https://dribbble.com/shots/25634927-Payment-Flow-Picbelly" target="_blank" rel="noopener">
-      <h3>PicBelly</h3><p class="tags">Product flow <b>·</b> Checkout and payment</p>
+    <a class="card" href="/picbelly.html">
+      <h3>PicBelly</h3><p class="tags">Case study <b>·</b> Portfolio and booking app</p>
       <div class="shot"><img src="https://cdn.dribbble.com/userupload/28441239/file/original-86ba05b280cc13ed47e94ecd6cef59d9.png?resize=1600x1200" alt="PicBelly payment flow" loading="lazy"></div>
     </a>
+    <a class="card" href="/calendar.html">
+      <h3>Calendar ’26</h3><p class="tags">Print <b>·</b> A desk calendar, drawn month by month</p>
+      <div class="shot"><img src="/assets/calendar/trio.webp" alt="Three illustrated desk calendars on a cafe table" width="2000" height="1500" loading="lazy" style="object-position:center 60%"></div>
+    </a>
   </div>
-</section>
-
-<section class="sec paper" id="doodles" aria-labelledby="dk-h">
- <div class="wrap">
-  <div class="sh"><h2 id="dk-h">Doodles</h2><span class="rule"></span><span class="num" aria-hidden="true">02</span></div>
-  <p class="sub">Off the clock, as <a class="ln" href="https://www.behance.net/sahibkaur" target="_blank" rel="noopener">@doodlekaur</a></p>
-  <article class="dotw" aria-labelledby="dotw-h">
-    <div class="frame"><img src="/assets/dotw/weekend-spread.jpg" alt="An open sketchbook held in hand, with ink doodles of friends, a candle, a dog, a flower and a grumpy self-portrait" width="1152" height="1536" style="object-position:50% 40%" loading="lazy" draggable="false" oncontextmenu="return false"></div>
-    <div class="txt">
-      <p class="label">Doodle of the week</p>
-      <h3 id="dotw-h">A weekend in my sketchbook</h3>
-      <p class="d">Little portraits of friends, a candle, a dog, and me, feeling a bit grumpy.</p>
-      <a class="ln" href="https://www.linkedin.com/posts/sahibbkaur_fun-little-doodles-i-did-this-weekend-ugcPost-7530917710910685184-bDhN/" target="_blank" rel="noopener">See the post on LinkedIn ↗</a>
-    </div>
-  </article>
-  <div class="gallery">
-    <a href="https://www.behance.net/gallery/106276529/Beebeeyian" target="_blank" rel="noopener"><div class="frame"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/be2f0a106276529.Y3JvcCwzNjk4LDI4OTMsNDQ4LDA.png" alt="Beebeeyian" loading="lazy"></div><p class="cap"><span>Beebeeyian</span><span class="go" aria-hidden="true">↗</span></p></a>
-    <a href="https://www.behance.net/gallery/200997635/Pizza-Night" target="_blank" rel="noopener"><div class="frame"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/2d982b200997635.666be39774573.jpg" alt="Pizza night" loading="lazy"></div><p class="cap"><span>Pizza night</span><span class="go" aria-hidden="true">↗</span></p></a>
-    <a href="https://www.behance.net/gallery/200702661/Hey-there" target="_blank" rel="noopener"><div class="frame"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/122eda200702661.6667374545c29.jpg" alt="Hey there" loading="lazy"></div><p class="cap"><span>Hey there</span><span class="go" aria-hidden="true">↗</span></p></a>
-    <a href="https://www.behance.net/gallery/200528071/Punjabi-Dragon" target="_blank" rel="noopener"><div class="frame"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/c2cf91200528071.6663be798257f.jpg" alt="Punjabi dragon" loading="lazy"></div><p class="cap"><span>Punjabi dragon</span><span class="go" aria-hidden="true">↗</span></p></a>
-    <a href="https://www.behance.net/gallery/200540197/School-Bus" target="_blank" rel="noopener"><div class="frame"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/b676d6200540197.666411233fb99.jpg" alt="School bus" loading="lazy"></div><p class="cap"><span>School bus</span><span class="go" aria-hidden="true">↗</span></p></a>
-    <a href="https://www.behance.net/gallery/197173813/Lil-Birdy" target="_blank" rel="noopener"><div class="frame"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/e317e9197173813.Y3JvcCwzODY2LDMwMjQsODYsMA.jpeg" alt="Lil' birdy" loading="lazy"></div><p class="cap"><span>Lil' birdy</span><span class="go" aria-hidden="true">↗</span></p></a>
-    <a href="https://www.behance.net/gallery/197173703/Fly-me-to-the-moon" target="_blank" rel="noopener"><div class="frame"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/f5d8fa197173703.Y3JvcCwzODY2LDMwMjQsODYsMA.jpeg" alt="Fly me to the moon" loading="lazy"></div><p class="cap"><span>Fly me to the moon</span><span class="go" aria-hidden="true">↗</span></p></a>
-    <a href="https://www.behance.net/gallery/200557165/A-beautiful-journey" target="_blank" rel="noopener"><div class="frame"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/04b125200557165.66645d3235e2e.jpg" alt="A beautiful journey" loading="lazy"></div><p class="cap"><span>A beautiful journey</span><span class="go" aria-hidden="true">↗</span></p></a>
-  </div>
-  <p class="more"><a class="btn ghost" href="https://www.behance.net/sahibkaur" target="_blank" rel="noopener">All doodles on Behance ↗</a></p>
- </div>
 </section>
 
 <section class="wrap sec" id="about" aria-labelledby="about-h">
-  <div class="sh"><h2 id="about-h">About</h2><span class="rule"></span><span class="num" aria-hidden="true">03</span></div>
-  <div class="about">
-    <div class="portrait"><img src="/assets/sahib.jpg" alt="Sahib Kaur" width="1050" height="1400" loading="lazy" draggable="false" oncontextmenu="return false"></div>
-    <div class="bio">
-      <p class="intro">Hi, I'm Sahib, a senior UI/UX designer who has spent 6+ years designing AI, SaaS and EdTech products, and who also draws.</p>
-      <p class="plain">I design for what genuinely helps people: users, clients and the world around them. I do my best work with people who think big, in places where ideas are always bouncing around.</p>
-      <div class="name"><svg class="bee-mark" viewBox="0 0 40 32" aria-hidden="true"><g color="#10292C"><path d="M5 21.5 1 23l4 1.5" fill="currentColor"/><ellipse cx="20" cy="22" rx="14" ry="9" fill="#F2C14E"/><path d="M16 13.3v17.4M23 13.1v17.8" stroke="currentColor" stroke-width="3.4"/><ellipse cx="20" cy="22" rx="14" ry="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="22" cy="9" rx="4.2" ry="6.6" fill="#fff" stroke="currentColor" stroke-width="2" transform="rotate(28 22 9)"/><ellipse cx="15.5" cy="9.5" rx="4.6" ry="7.2" fill="#fff" stroke="currentColor" stroke-width="2" transform="rotate(-26 15.5 9.5)"/><circle cx="29" cy="20.5" r="1.7" fill="currentColor"/></g></svg><p class="word">Sahi<i>bee</i><small>sa·hey·buh</small></p><p class="def">Sahib, plus a bee. My family keeps a bee farm, so I grew up around hives and fresh honey. The bees have followed me into my doodles ever since, and now into my name.</p></div>
-      <ul class="skills"><li>User research</li><li>Interaction design</li><li>Design systems</li><li>AI &amp; conversational UX</li><li>Usability testing</li><li>Accessibility (WCAG)</li><li>Front-end prototyping</li><li>Illustration &amp; motion</li></ul>
-    </div>
-  </div>
-
+  <div class="sh"><h2 id="about-h">About</h2><span class="rule"></span><span class="num" aria-hidden="true">02</span></div>
   <div class="wins" aria-label="Highlights">
     <div><b>~28%</b><span>higher user retention after a full product redesign</span></div>
     <div><b>~22%</b><span>better click-through on the same redesign</span></div>
@@ -356,7 +339,27 @@ html.is-loading .flight *{animation-play-state:paused}
 
   <div class="cv">
     <p>Currently designing at <b>Alkye Technologies</b>. Before that, five years at <b>Ryazio Technologies</b>, where I started as a junior designer. Outside work, I mentored a design team with the <b>Khalis Foundation</b>, and once wrote 3D modelling guides for BRL-CAD through <b>Google Season of Docs</b>.</p>
-    <a class="ln cvlink" href="/assets/sahib-kaur-cv.pdf" download="Sahibpreet-Kaur-CV.pdf">Download the full CV ↓</a>
+    <a class="btn ghost" href="/assets/sahib-kaur-cv.pdf" download="Sahibpreet-Kaur-CV.pdf">Download the full CV ↓</a>
+  </div>
+
+  <div class="about">
+    <div class="portrait"><img src="/assets/sahib.jpg" alt="Sahib Kaur" width="1050" height="1400" loading="lazy" draggable="false" oncontextmenu="return false"></div>
+    <div class="bio">
+      <p class="intro">Hi, I'm Sahib, a senior UI/UX designer who has spent 6+ years designing AI, SaaS and EdTech products, and who also draws.</p>
+      <p class="plain">I design for what genuinely helps people: users, clients and the world around them. I do my best work with people who think big, in places where ideas are always bouncing around.</p>
+      <div class="name"><svg class="bee-mark" viewBox="0 0 40 32" aria-hidden="true"><g color="#10292C"><path d="M5 21.5 1 23l4 1.5" fill="currentColor"/><ellipse cx="20" cy="22" rx="14" ry="9" fill="#F2C14E"/><path d="M16 13.3v17.4M23 13.1v17.8" stroke="currentColor" stroke-width="3.4"/><ellipse cx="20" cy="22" rx="14" ry="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="22" cy="9" rx="4.2" ry="6.6" fill="#fff" stroke="currentColor" stroke-width="2" transform="rotate(28 22 9)"/><ellipse cx="15.5" cy="9.5" rx="4.6" ry="7.2" fill="#fff" stroke="currentColor" stroke-width="2" transform="rotate(-26 15.5 9.5)"/><circle cx="29" cy="20.5" r="1.7" fill="currentColor"/></g></svg><p class="word">Sahi<i>bee</i><small>sa·hey·buh</small></p><p class="def">Sahib, plus a bee. My family keeps a bee farm, so I grew up around hives and fresh honey. The bees have followed me into my doodles ever since, and now into my name.</p></div>
+      <ul class="skills"><li>User research</li><li>Interaction design</li><li>Design systems</li><li>AI &amp; conversational UX</li><li>Usability testing</li><li>Accessibility (WCAG)</li><li>Front-end prototyping</li><li>Illustration &amp; motion</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="how" aria-labelledby="how-h">
+  <div class="sh"><h2 id="how-h">How I work</h2><span class="rule"></span><span class="num" aria-hidden="true">03</span></div>
+  <div class="how">
+    <article><div class="art" aria-hidden="true"><svg viewBox="0 0 88 88"><path d="M14 22h40a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H32l-10 9v-9h-8a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z"/><path d="M66 36h8a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-4v8l-9-8h-9"/><circle class="g" cx="24" cy="37" r="3"/><circle class="g" cx="34" cy="37" r="3"/><circle class="g" cx="44" cy="37" r="3"/></svg></div><div class="txt"><h3>Listen first</h3><p>I start with questions, not assumptions, so the design solves the right problem.</p></div></article>
+    <article><div class="art" aria-hidden="true"><svg viewBox="0 0 88 88"><path d="M70 38a26 26 0 0 0-47-11"/><path d="M20 18v10h10"/><path d="M18 50a26 26 0 0 0 47 11"/><path d="M68 70V60H58"/><circle class="g" cx="44" cy="44" r="7"/></svg></div><div class="txt"><h3>Test and refine</h3><p>I check ideas with real users and keep refining until the experience feels effortless.</p></div></article>
+    <article><div class="art" aria-hidden="true"><svg viewBox="0 0 88 88"><path d="M30 14c2 10 6 14 16 16-10 2-14 6-16 16-2-10-6-14-16-16 10-2 14-6 16-16z"/><path d="M62 40c-4-6-14-4-14 4 0 8 14 16 14 16s14-8 14-16c0-8-10-10-14-4z" class="g"/><path d="M62 40c-4-6-14-4-14 4 0 8 14 16 14 16s14-8 14-16c0-8-10-10-14-4z"/><path d="M22 62l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div><div class="txt"><h3>AI, with a human touch</h3><p>I use AI to research, explore and move faster. The empathy, judgement and care stay human.</p></div></article>
+    <article><div class="art" aria-hidden="true"><svg viewBox="0 0 88 88"><circle cx="38" cy="38" r="20"/><path d="M53 53l18 18"/><circle class="g" cx="38" cy="38" r="5"/><path d="M38 27v4M38 45v4M27 38h4M45 38h4"/></svg></div><div class="txt"><h3>Care in the small things</h3><p>Thoughtful details are what make a product feel good to use.</p></div></article>
   </div>
 </section>
 
@@ -397,6 +400,23 @@ html.is-loading .flight *{animation-play-state:paused}
     </div>
     </div>
   </div>
+</section>
+
+<section class="sec paper" id="doodles" aria-labelledby="dk-h">
+ <div class="wrap">
+  <div class="sh"><h2 id="dk-h">Doodles</h2><span class="rule"></span><span class="num" aria-hidden="true">05</span></div>
+  <p class="sub">Off the clock, as <a class="ln" href="https://www.behance.net/sahibkaur" target="_blank" rel="noopener">@doodlekaur</a></p>
+  <div class="series">
+    <div class="series-head"><p class="label">Ongoing · 100 Doodles, 100 Places</p><p class="count"><b>18</b> of 100 places</p></div>
+    <div class="bar" role="img" aria-label="18 of 100 places done"><i style="width:18%"></i></div>
+  </div>
+  <div class="gallery wide3">
+    <figure><div class="frame"><img src="/assets/doodles/books-and-brews.jpg" alt="A girl with headphones and glasses relaxing beside a record player, books and a cup of coffee" width="3024" height="2268" loading="lazy" draggable="false" oncontextmenu="return false"></div><p class="cap"><span>No. 18 · Books &amp; Brews</span></p></figure>
+    <figure><div class="frame"><img src="/assets/doodles/plate-play.jpg" alt="A girl in wide blue trousers walking with a warm cup, flowers at her feet" width="3024" height="2268" loading="lazy" draggable="false" oncontextmenu="return false"></div><p class="cap"><span>No. 17 · Plate Play</span></p></figure>
+    <figure><div class="frame"><img src="/assets/doodles/got-tea.jpg" alt="A girl hugging a plant and an iced tea, with a speech bubble that says Got tea?" width="3024" height="2268" loading="lazy" draggable="false" oncontextmenu="return false"></div><p class="cap"><span>No. 16 · Got Tea</span></p></figure>
+  </div>
+  <p class="more"><a class="btn ghost" href="/doodles.html">See more doodles</a></p>
+ </div>
 </section>
 
 <footer>
