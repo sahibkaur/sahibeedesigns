@@ -273,6 +273,7 @@ html.is-loading .flight *{animation-play-state:paused}
 .loader .dots b:nth-child(3){animation-delay:.3s}
 @keyframes lshine{from{background-position:100% 0}to{background-position:-50% 0}}
 @keyframes ldot{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-3px);opacity:1}}
+.lockshot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#005F6B!important;color:#fff}.lockshot svg{width:56px;height:56px;color:#F2C14E}.lockshot span{font-size:var(--t-small);letter-spacing:.02em}
 </style>
 <script>/* show the bee loader once per visit, and never for people who prefer less motion */try{if(/[?&]loader\b/.test(location.search)||!sessionStorage.getItem('sb-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-loading')}catch(e){}</script>
 </head>
@@ -309,9 +310,13 @@ html.is-loading .flight *{animation-play-state:paused}
 <section class="wrap sec" id="work" aria-labelledby="work-h">
   <div class="sh"><h2 id="work-h">Selected work</h2><span class="rule"></span><span class="num" aria-hidden="true">01</span></div>
   <div class="grid">
-    <a class="card feature" href="https://dribbble.com/shots/27698342-Gurdham-Explore-sikhi-near-you" target="_blank" rel="noopener">
-      <h3>Gurdham</h3><p class="tags">Mobile app <b>·</b> Explore Sikhi near you</p>
+    <a class="card feature" href="/gurdham.html">
+      <h3>Gurdham</h3><p class="tags">Case study <b>·</b> Mobile app for exploring Sikhi near you</p>
       <div class="shot"><img src="https://cdn.dribbble.com/userupload/48900744/file/36d043e923a7e9c1b6cdcd599fe8de50.png?resize=1600x1200" alt="Gurdham app screens" loading="lazy" style="object-position:center 62%"></div>
+    </a>
+    <a class="card" href="/private-case-study.html">
+      <h3>Private case study</h3><p class="tags">Case study <b>·</b> A mobile app redesign and new features</p>
+      <div class="shot lockshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg><span>Password protected</span></div>
     </a>
     <a class="card" href="https://dribbble.com/shots/27371361-Narrilo-Where-Luxury-meets-artistry" target="_blank" rel="noopener">
       <h3>Narrilo</h3><p class="tags">Website <b>·</b> Where luxury meets artistry</p>

@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gurdham · Sahibee Designs</title>
+<meta name="description" content="Gurdham case study by Sahib Kaur: a mobile app for finding gurdwaras near you and learning their history, schedule and where to stay.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<style>
+/* Sahibee Designs portfolio. One typeface (Satoshi).
+   Borrowed patterns: floating pill nav, centred hero, rounded work cards and numbered section rules (alexdontsov.com);
+   intro line and column rhythm (samarthnayyar.com); paper-toned doodle room (dontlookup.app);
+   tiny index-style meta and a full-width wordmark to close (grids03.obys.agency, vivmgmt.com). */
+:root{
+  --bg:#FFFFFF;
+  --ink:#10292C;
+  --text:#2E3B3A;
+  --muted:#66706F;
+  --line:#E6E8E7;
+  --wash:#F3F5F4;
+  --paper:#F6F4EF;
+  --teal:#005F6B;
+  --gold:#F2C14E;
+  --sans:'Satoshi','Helvetica Neue',Arial,sans-serif;
+  /* type scale */
+  --t-display:clamp(34px,3.9vw,52px);
+  --t-h2:clamp(28px,2.9vw,40px);
+  --t-h3:clamp(20px,1.8vw,26px);
+  --t-lead:clamp(18px,1.5vw,21px);
+  --t-body:17px;
+  --t-small:14px;
+  --t-label:12px;
+  --max:1120px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:var(--t-body);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+i,em{font-style:normal}
+.wrap{max-width:calc(var(--max) + 48px);margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left,0px))}
+.ln{background-image:linear-gradient(currentColor,currentColor);background-size:100% 1px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:2px;transition:background-size .3s}
+.ln:hover{background-image:linear-gradient(var(--gold),var(--gold));background-size:100% 2px}
+.bee-mark{width:30px;height:24px;flex:none;overflow:visible}
+
+/* Navigation: a full-width bar that tucks into a floating pill once you scroll */
+.nav-wrap{position:fixed;inset:0 0 auto;z-index:50;padding-top:max(12px,env(safe-area-inset-top,0px));pointer-events:none}
+.pill{pointer-events:auto;margin-inline:auto;width:min(calc(100% - 48px),var(--max));height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4px;border-radius:999px;background:rgba(255,255,255,0);border:1px solid transparent;transition:width .5s cubic-bezier(.2,.7,.2,1),padding .5s,background .3s,box-shadow .3s,border-color .3s}
+.nav-wrap.tucked .pill{width:min(calc(100% - 32px),640px);padding:0 22px 0 10px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line);box-shadow:0 10px 30px -12px rgba(16,41,44,.18)}
+.me{display:inline-flex;align-items:center;gap:12px;font-size:16px;font-weight:500;color:var(--ink)}
+.me img{width:42px;height:42px;border-radius:50%;object-fit:cover;pointer-events:none}
+.links{display:flex;gap:26px;font-size:var(--t-small);font-weight:500;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:var(--ink)}
+.cta svg{width:20px;height:20px}
+.cta:hover svg{transform:translate(2px,-2px);transition:transform .25s}
+
+/* Hero: centred, like a calm title card */
+.hero{position:relative;text-align:center;padding-top:clamp(150px,17vw,210px);padding-bottom:clamp(24px,3vw,40px)}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font-size:var(--t-small);color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.meta svg{width:16px;height:16px}
+.hero h1{font-size:var(--t-display);font-weight:700;line-height:1.16;letter-spacing:-.022em;color:var(--ink);max-width:20ch;margin:22px auto 0;text-wrap:balance}
+.hero h1 i{color:var(--teal)}
+.hero .lead{font-size:var(--t-lead);line-height:1.55;color:var(--muted);max-width:34em;margin:20px auto 0;text-wrap:pretty}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid var(--ink);transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:var(--teal);border-color:var(--teal)}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--wash)}
+
+/* the bee and its dashed trail come straight from Sahib's Beebeeyian illustration */
+.flight{position:absolute;right:-40px;top:clamp(96px,9vw,120px);width:min(22%,270px);height:auto;pointer-events:none;overflow:visible}
+@media (max-width:1240px){.flight{right:0}}
+.flight .trail{fill:none;stroke:#4A2E1E;stroke-opacity:.45;stroke-width:2.4;stroke-dasharray:10 9;stroke-linecap:round}
+.flight .rv{fill:none;stroke:#fff;stroke-width:14;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .3s cubic-bezier(.55,.1,.3,1) forwards}
+.flight .bee{opacity:0;transform-box:fill-box;transform-origin:center;animation:arrive .7s 2.5s ease-out forwards,hover 3.4s 3.2s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes arrive{from{opacity:0;transform:translate(-14px,6px) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes hover{0%,100%{opacity:1;transform:none}50%{opacity:1;transform:translateY(-5px) rotate(-4deg)}}
+
+/* Section heads: title, a hairline, and the section number */
+.sec{padding-block:clamp(64px,8vw,112px)}
+.sh{display:flex;align-items:center;gap:24px;margin-bottom:clamp(32px,4vw,48px)}
+.sh h2,.sh .sh-t,.sh .num{font-size:var(--t-h2);font-weight:700;letter-spacing:-.015em;line-height:1.1;color:var(--ink);white-space:nowrap}
+.sh .rule{flex:1;height:1px;background:var(--line)}
+.sh .num{font-variant-numeric:tabular-nums}
+.sub{font-size:var(--t-small);color:var(--muted);margin:-28px 0 clamp(32px,4vw,44px)}
+
+/* Work: rounded cards; the first is featured full width, the rest sit two by two */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:var(--wash);border-radius:24px;overflow:hidden;padding:clamp(28px,3vw,40px) clamp(24px,3vw,40px) 0;text-align:center;transition:background .3s}
+.card:hover{background:#EDF1F0}
+.card.feature{grid-column:1/-1}
+.card h3{font-size:var(--t-h3);font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--ink)}
+.card .tags{font-size:var(--t-small);color:var(--muted);margin-top:6px}
+.card .tags b{font-weight:400;color:var(--muted)}
+.card .shot{margin-top:clamp(24px,3vw,36px);border-radius:14px 14px 0 0;overflow:hidden;aspect-ratio:16/10;background:#E4E9E8;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card.feature .shot{aspect-ratio:16/8;max-width:920px;width:100%;margin-inline:auto}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.card:hover .shot{transform:translateY(-6px)}
+/* a card left alone on the last row stretches across, so the grid never ends on a gap */
+.grid .card:not(.feature):last-child:nth-child(even){grid-column:1/-1}
+.grid .card:not(.feature):last-child:nth-child(even) .shot{aspect-ratio:16/8;max-width:920px;width:100%;margin-inline:auto}
+
+/* Doodles: a paper-toned room for the drawings */
+.paper{background:var(--paper)}
+.label{font-size:var(--t-small);font-weight:500;letter-spacing:0;color:var(--teal)}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.gallery .frame{aspect-ratio:4/5;overflow:hidden;border-radius:16px;background:#ECE8E0}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gallery a:hover img{transform:scale(1.03)}
+.gallery .cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:var(--t-small);color:var(--ink)}
+.gallery .cap .go{color:var(--muted);opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s}
+.gallery a:hover .cap .go,.gallery a:focus-visible .cap .go{opacity:1;transform:none}
+.more{margin-top:clamp(28px,4vw,44px);text-align:center}
+
+/* About */
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.portrait{grid-column:1/span 5;aspect-ratio:4/5;overflow:hidden;border-radius:24px;background:var(--wash)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;pointer-events:none}
+.bio{grid-column:7/span 6}
+.bio .intro{font-size:var(--t-h3);font-weight:500;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+.bio .plain{color:var(--muted);margin-top:20px;max-width:34em}
+.name{margin-top:36px;padding:22px 24px;border-radius:18px;background:var(--wash);display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+.name .bee-mark{width:36px;height:29px;grid-row:span 2;margin-top:2px}
+.name .word{font-size:var(--t-body);font-weight:700;color:var(--ink)}
+.name .word i{color:var(--teal)}
+.name .word small{font-size:var(--t-small);font-weight:400;color:var(--muted);margin-left:8px}
+.name .def{font-size:var(--t-small);color:var(--muted);max-width:32em}
+.skills{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;list-style:none;counter-reset:sk}
+.skills li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink);counter-increment:sk}
+.skills li::before{content:counter(sk,decimal-leading-zero);font-size:var(--t-label);color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
+
+/* About: highlights and CV */
+.wins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(48px,6vw,72px);padding-block:28px;border-block:1px solid var(--line)}
+.wins b{display:block;font-size:var(--t-h2);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--teal)}
+.wins span{display:block;font-size:var(--t-small);color:var(--muted);margin-top:8px;max-width:22ch;line-height:1.5}
+.cv{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-top:clamp(32px,4vw,48px)}
+.cv p{font-size:var(--t-body);line-height:1.6;color:var(--muted);max-width:40em}
+.cv p b{font-weight:500;color:var(--ink)}
+.cvlink{flex:none;font-size:var(--t-small);font-weight:500;color:var(--ink)}
+@media (max-width:900px){.wins{grid-template-columns:repeat(2,minmax(0,1fr))}.cv{flex-direction:column;align-items:flex-start}}
+
+/* Contact */
+.contact h2{font-size:var(--t-h2);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink);max-width:14ch}
+.contact .cintro p{color:var(--muted);margin-top:14px;max-width:24em}
+.cgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.cintro{grid-column:1/span 4}
+.cintro .socials{justify-content:flex-start;margin-top:12px;gap:8px 22px}
+.cbox{grid-column:6/span 7}
+.cform{display:grid;gap:26px}
+.cform[hidden],.thanks[hidden]{display:none}
+.flabel{display:block;font-size:var(--t-label);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+/* topic: one segmented control */
+.seg{border:0}
+.seg-track{display:inline-flex;flex-wrap:wrap;padding:4px;border-radius:999px;background:var(--wash);gap:2px}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.seg span{display:block;padding:9px 18px;border-radius:999px;font-size:15px;font-weight:500;color:var(--muted);transition:background .2s,color .2s,box-shadow .2s}
+.seg input:hover+span{color:var(--ink)}
+.seg input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,41,44,.08),0 4px 12px -6px rgba(16,41,44,.18)}
+.seg input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
+.fld{display:block}
+.fld input,.fld textarea{display:block;width:100%;font:inherit;font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid #CFD6D5;border-radius:0;padding:6px 0 10px;transition:border-color .2s}
+.fld textarea{resize:vertical;min-height:110px;line-height:1.55}
+.fld input::placeholder,.fld textarea::placeholder{color:#A9B2B1}
+.fld input:focus,.fld textarea:focus{outline:none;border-bottom-color:var(--teal)}
+.err-msg{display:none;font-style:normal;font-size:13px;color:#B4483B;margin-top:6px}
+.fld.bad input,.fld.bad textarea{border-bottom-color:#B4483B}
+.fld.bad .err-msg{display:block}
+.send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:4px}
+.contact .status{margin:0;font-size:var(--t-small);color:var(--muted)}
+.status.err{color:#B4483B}
+.cform button{border:0;cursor:pointer;font-family:inherit}
+.cform button[disabled]{opacity:.6;cursor:progress}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* after sending */
+.thanks{padding:clamp(28px,4vw,44px);border-radius:24px;background:var(--wash);outline:none;animation:pop .5s cubic-bezier(.2,.7,.2,1)}
+.thanks .bee-mark{width:46px;height:37px}
+.thanks h3{font-size:var(--t-h3);font-weight:700;color:var(--ink);margin-top:16px;letter-spacing:-.01em}
+.thanks p{color:var(--muted);margin-top:8px;max-width:30em}
+.thanks b{font-weight:500;color:var(--ink)}
+.thanks .again{margin-top:22px;background:none;border:0;font:inherit;font-size:var(--t-small);font-weight:500;color:var(--ink);cursor:pointer}
+@keyframes pop{from{transform:translateY(8px)}to{transform:none}}
+@media (max-width:900px){.cintro,.cbox{grid-column:1/-1}.cbox{margin-top:16px}}
+@media (max-width:560px){.row2{grid-template-columns:1fr}.seg-track{display:flex}.seg label{flex:1;text-align:center}.seg span{padding:9px 4px;font-size:14px;white-space:nowrap}.send .btn{flex:1;justify-content:center}}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;margin-top:28px;font-size:var(--t-small);font-weight:500;color:var(--ink)}
+
+/* Footer: small index-style details, then the name set full width */
+footer{border-top:1px solid var(--line);overflow:hidden}
+.fmeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:32px;font-size:var(--t-label);line-height:1.6;color:var(--muted)}
+.fmeta b{display:block;font-weight:500;color:var(--ink)}
+.fmeta a:hover{color:var(--ink)}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo .t{display:flex;flex-direction:column;line-height:1}
+.logo .t b{font-size:20px;font-weight:700;letter-spacing:-.035em;color:var(--ink)}
+.logo .t span{font-size:8px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.logo .bee-mark{width:37px;height:30px}
+
+@media (max-width:900px){
+  .flight{display:none}
+  .links{display:none}
+  .grid{grid-template-columns:1fr}
+  .card.feature .shot{aspect-ratio:16/10}
+  .portrait,.bio{grid-column:1/-1}
+  .portrait{max-width:440px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fmeta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .pill{height:58px}
+  .me img{width:38px;height:38px}
+  .me,.cta{font-size:15px}
+  .sh{gap:16px}
+  .skills{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.flight .rv{stroke-dashoffset:0}.flight .bee{opacity:1}}
+
+/* Loader: the Beebeeyian bee flies its dashed trail while the page loads */
+.loader{display:none}
+html.is-loading body{overflow:hidden}
+html.is-loading .loader{display:flex;position:fixed;inset:0;z-index:100;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s ease}
+html.is-loading .loader.out{opacity:0}
+html.is-loading .flight *{animation-play-state:paused}
+.loader svg{width:min(320px,72vw);height:auto;overflow:visible}
+.loader .ltrail{fill:none;stroke:#4A2E1E;stroke-opacity:.45;stroke-width:2.4;stroke-dasharray:10 9;stroke-linecap:round}
+.loader .lmask{fill:none;stroke:#fff;stroke-width:16;stroke-dasharray:1}
+.loader .lbob{transform-box:fill-box;transform-origin:50% 60%;animation:lbob 1.1s ease-in-out infinite}
+@keyframes lbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+/* status words, swapped every so often with a soft shimmer running through them */
+.loader .lword{display:flex;align-items:baseline;gap:1px;font-size:15px;font-weight:500;letter-spacing:.01em;height:24px;overflow:hidden}
+.loader .lword span{display:inline-block;background:linear-gradient(90deg,#8A9594 0%,#8A9594 35%,#10292C 50%,#8A9594 65%,#8A9594 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lshine 2.2s linear infinite;transition:opacity .35s ease,transform .35s ease}
+.loader .lword span.swap{opacity:0;transform:translateY(8px)}
+.loader .dots b{display:inline-block;font-weight:500;color:#8A9594;animation:ldot 1.2s ease-in-out infinite}
+.loader .dots b:nth-child(2){animation-delay:.15s}
+.loader .dots b:nth-child(3){animation-delay:.3s}
+@keyframes lshine{from{background-position:100% 0}to{background-position:-50% 0}}
+@keyframes ldot{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-3px);opacity:1}}
+
+/* Doodles page: a short title card, then the full paper-toned gallery */
+.dhead{padding-bottom:clamp(48px,6vw,72px)}
+.dhead .label{margin-bottom:-6px}
+.links a[aria-current]{color:var(--ink)}
+.dall{padding-top:clamp(48px,6vw,72px)}
+.back{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;margin-top:28px;font-size:var(--t-small);font-weight:500;color:var(--ink)}
+/* Calendar page: one wide photo, then the months two by two */
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.cal figure{margin:0}
+.cal figure.wide{grid-column:1/-1}
+.cal .frame{aspect-ratio:4/3;overflow:hidden;border-radius:20px;background:#ECE8E0}
+.cal img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cal figcaption{margin-top:10px;font-size:var(--t-small);color:var(--muted)}
+.cal figcaption b{font-weight:500;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:22px;font-size:var(--t-small);color:var(--muted)}
+.facts b{font-weight:500;color:var(--ink)}
+/* Calendar case study: numbered sections, a short note on the left, photos below */
+.cs{display:grid;gap:clamp(72px,9vw,120px)}
+.cs-lead{display:block;margin:0}
+.cs .cal figure.wide .frame{aspect-ratio:16/9}
+.cs-lead .frame{aspect-ratio:16/9}
+.cs-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(24px,3vw,36px)}
+.cs-row h2{font-size:var(--t-h2);font-weight:700;letter-spacing:-.015em;line-height:1.1;color:var(--ink);margin-top:10px}
+.cs-row p{font-size:var(--t-body);line-height:1.6;color:var(--muted);max-width:36em}
+.cs-inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:28px;border-top:1px solid var(--line)}
+.cs-inside b{display:block;font-size:var(--t-body);font-weight:700;color:var(--ink)}
+.cs-inside p{font-size:15px;line-height:1.55;color:var(--muted);margin-top:6px;max-width:30ch}
+.cs-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(32px,4vw,48px)}
+@media (max-width:900px){.cs-row,.cs-inside{grid-template-columns:1fr}}
+@media (max-width:640px){.cal{grid-template-columns:1fr}}
+/* PicBelly case study: problem and solution up front, then each flow as text beside its screens */
+.pb{display:grid;gap:clamp(88px,11vw,144px)}
+.pb-hero{margin:0;background:#0A0A0A;border-radius:28px;padding:clamp(16px,3vw,40px);overflow:hidden}
+.pb-hero img,.pb-shot img{width:100%;height:auto;display:block;border-radius:12px;pointer-events:none}
+.pb-ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pb-ps>div{background:#fff;border-radius:24px;padding:clamp(28px,3.4vw,44px)}
+.pb-ps h2{font-size:var(--t-h3);font-weight:700;line-height:1.25;color:var(--ink);margin:10px 0 14px;letter-spacing:-.01em}
+.pb-ps p{color:var(--muted);max-width:34em}
+.pb-ps p+p{margin-top:12px}
+.pb-quote{grid-column:1/-1;background:var(--ink)!important;color:#fff;text-align:center}
+.pb-quote q{display:block;font-size:var(--t-h2);font-weight:700;letter-spacing:-.015em;line-height:1.15;quotes:none}
+.pb-quote span{display:block;margin-top:12px;font-size:var(--t-small);color:rgba(255,255,255,.7)}
+.pb-sec{display:grid;gap:clamp(28px,3.4vw,44px)}
+.pb-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(24px,5vw,72px);align-items:start}
+.pb-intro h2{font-size:var(--t-h2);font-weight:700;letter-spacing:-.015em;line-height:1.1;color:var(--ink);margin-top:10px}
+.pb-pair{display:grid;gap:18px}
+.pb-pair div{border-left:2px solid var(--line);padding-left:20px}
+.pb-pair div.sol{border-color:var(--gold)}
+.pb-pair b{display:block;font-size:var(--t-small);font-weight:700;color:var(--ink);margin-bottom:4px}
+.pb-pair p{color:var(--text);max-width:38em}
+.pb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pb-shot{margin:0;background:#0A0A0A;border-radius:24px;padding:clamp(12px,1.6vw,20px);display:flex;flex-direction:column}
+.pb-shot.wide{grid-column:1/-1}
+.pb-shot.light{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.pb-shot.light img{box-shadow:0 0 0 1px var(--line)}
+.pb-shot.fit img{max-width:720px;margin-inline:auto}
+.pb-shot.fit figcaption{text-align:center}
+.pb-shot figcaption{margin:14px 6px 2px;font-size:var(--t-small);color:rgba(255,255,255,.72)}
+.pb-shot.light figcaption{color:var(--muted)}
+.pb-shot figcaption b{font-weight:500;color:#fff}
+.pb-shot.light figcaption b{color:var(--ink)}
+.pb-credits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pb-credits div{background:#fff;border-radius:20px;padding:clamp(22px,2.4vw,30px)}
+.pb-credits strong{display:block;font-size:var(--t-h2);font-weight:700;color:var(--ink);line-height:1}
+.pb-credits span{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
+.pb-sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;background:#0A0A0A;border-radius:24px;padding:clamp(18px,2.4vw,32px)}
+.pb-sw div{aspect-ratio:4/3;border-radius:14px;display:flex;align-items:flex-end;padding:12px;font-size:13px;font-weight:500;color:#fff}
+.pb-sw div.dk{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.pb-phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px) clamp(16px,2.4vw,32px);background:#fff;border-radius:28px;padding:clamp(24px,4vw,56px)}
+.pb-phones figure{margin:0;max-width:260px;justify-self:center;width:100%}
+.pb-phones img{width:100%;height:auto;display:block;border-radius:28px;box-shadow:0 0 0 1px var(--line),0 18px 40px -22px rgba(16,41,44,.35);pointer-events:none}
+.pb-phones figcaption{margin-top:14px;font-size:var(--t-small);color:var(--muted);text-align:center}
+.pb-phones figcaption b{font-weight:500;color:var(--ink)}
+@media (max-width:640px){.pb-phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.pb-intro,.pb-ps{grid-template-columns:1fr}.pb-sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.pb-grid,.pb-credits{grid-template-columns:1fr}.pb-shot.wide{grid-column:auto}}
+/* Motion, timed like the PicBelly prototype: Smart Animate, slow easing, about 0.83s a step */
+:root{--slow:cubic-bezier(.16,1,.3,1);--step:.83s}
+.pb-hero{position:relative}
+.pb-intro-fx{position:absolute;z-index:2;inset:0;border-radius:28px;background:#0A0A0A;overflow:hidden;display:none;pointer-events:none}
+.pb-anim .pb-intro-fx{display:block}
+.pb-vf{position:absolute;left:35%;top:38%;width:30%;height:26%}
+.pb-vf i{position:absolute;width:9%;aspect-ratio:1;border:0 solid rgba(255,255,255,.7)}
+.pb-vf i:nth-child(1){left:0;top:0;border-width:1.5px 0 0 1.5px}.pb-vf i:nth-child(2){right:0;top:0;border-width:1.5px 1.5px 0 0}
+.pb-vf i:nth-child(3){left:0;bottom:0;border-width:0 0 1.5px 1.5px}.pb-vf i:nth-child(4){right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+.pb-vf{opacity:0;transform:scale(1.18);transition:opacity var(--step) var(--slow),transform var(--step) var(--slow)}
+.pb-intro-fx.go .pb-vf{opacity:1;transform:none}
+.pb-snaps{position:absolute;left:20%;right:20%;top:12%;bottom:12%}
+.pb-snaps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px;opacity:0;transform:scale(1.14);transition:opacity .45s ease,transform var(--step) var(--slow)}
+.pb-snaps img.on{opacity:1;transform:none}
+.pb-ruler{position:absolute;left:3%;right:3%;bottom:4%;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 1%)}
+.pb-ruler b{position:absolute;left:0;bottom:-3px;width:2px;height:16px;background:#F67725;border-radius:2px;transition:left var(--step) var(--slow)}
+.pb-flash{position:absolute;inset:0;background:#fff;opacity:0}
+.pb-intro-fx.snap .pb-flash{animation:pbflash .5s ease-out}
+@keyframes pbflash{0%{opacity:0}15%{opacity:.85}100%{opacity:0}}
+.pb-intro-fx.done{opacity:0;transition:opacity var(--step) var(--slow)}
+.pb-hero>img{transition:transform 1.4s var(--slow)}
+.pb-anim .pb-hero.hold>img{transform:scale(1.04);transition:none}
+/* reveal as you scroll */
+.pb-anim [data-rv]{opacity:0;transform:translateY(28px)}
+.pb-anim [data-rv].in{opacity:1;transform:none;transition:opacity var(--step) var(--slow) var(--d,0s),transform 1s var(--slow) var(--d,0s)}
+.pb-anim .pb-shot[data-rv] img{transform:scale(1.035);transition:transform 1.4s var(--slow) var(--d,0s)}
+.pb-anim .pb-shot[data-rv].in img{transform:none}
+.pb-anim .pb-pair div.sol[data-rv]{border-color:var(--line)}
+.pb-anim .pb-pair div.sol[data-rv].in{border-color:var(--gold);transition:opacity var(--step) var(--slow) var(--d,0s),transform 1s var(--slow) var(--d,0s),border-color .6s ease calc(var(--d,0s) + .35s)}
+.pb-shot,.pb-phones img{transition:transform .5s var(--slow),box-shadow .5s var(--slow)}
+@media (hover:hover){.pb-phones figure:hover img{transform:translateY(-6px);box-shadow:0 0 0 1px var(--line),0 28px 50px -24px rgba(16,41,44,.45)}}
+/* dark and light: one stage, the light theme wipes in from the switch */
+.pb-theme{display:grid;gap:16px}
+.pb-seg{justify-self:center;display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.pb-seg button{position:relative;z-index:1;font:inherit;font-size:15px;font-weight:500;color:var(--muted);background:none;border:0;padding:9px 22px;border-radius:999px;cursor:pointer;transition:color .3s}
+.pb-seg button[aria-pressed="true"]{color:#fff}
+.pb-seg .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border-radius:999px;background:var(--ink);transition:transform var(--step) var(--slow)}
+.pb-theme[data-theme="light"] .knob{transform:translateX(calc(100% + 4px))}
+.pb-stage{position:relative;margin:0;border-radius:24px;padding:clamp(12px,1.6vw,20px);background:#0A0A0A;transition:background var(--step) var(--slow)}
+.pb-theme[data-theme="light"] .pb-stage{background:#fff}
+.pb-stage .pics{position:relative;border-radius:12px;overflow:hidden}
+.pb-stage img{width:100%;height:auto;display:block;pointer-events:none}
+.pb-stage img.lt{position:absolute;inset:0;clip-path:circle(0% at 100% 0%);transition:clip-path 1.1s var(--slow)}
+.pb-theme[data-theme="light"] .pb-stage img.lt{clip-path:circle(150% at 100% 0%)}
+.pb-stage figcaption{margin:14px 6px 2px;font-size:var(--t-small);color:rgba(255,255,255,.72);transition:color var(--step) var(--slow)}
+.pb-theme[data-theme="light"] .pb-stage figcaption{color:var(--muted)}
+.pb-stage figcaption b{font-weight:500;color:inherit}
+.pb-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:640px){.pb-stages{grid-template-columns:1fr}}
+/* one switch for every screen */
+.pb-tg-slot{margin-top:28px;height:52px}
+.pb-tg{display:inline-flex;align-items:center;gap:12px}
+.pb-tg-l{font-size:var(--t-small);color:var(--muted)}
+.pb-tg.float{position:fixed;z-index:40;right:24px;bottom:24px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--line),0 10px 30px -12px rgba(16,41,44,.25);animation:pbUp .6s var(--slow)}
+@keyframes pbUp{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:640px){.pb-tg.float{right:50%;transform:translateX(50%);animation:none}}
+.pb-tg[data-on="light"] .knob{transform:translateX(calc(100% + 4px))}
+.pb-shot .pics{position:relative;border-radius:12px;overflow:hidden}
+.pb-shot.fit .pics{width:100%;max-width:720px;margin-inline:auto}
+.pb-shot img.lt,.pb-hero>img.lt{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top;clip-path:circle(0% at 100% 0%);transition:clip-path 1.1s var(--slow),transform 1.4s var(--slow) var(--d,0s)}
+.pb-hero>img.lt{inset:clamp(16px,3vw,40px);width:calc(100% - 2*clamp(16px,3vw,40px));height:auto}
+.pb-anim .pb-hero.hold>img.lt{transition:none}
+.pb-shot:not(.light),.pb-hero{transition:background var(--step) var(--slow),box-shadow var(--step) var(--slow),transform .5s var(--slow)}
+.pb-shot figcaption,.pb-shot figcaption b{transition:color var(--step) var(--slow)}
+[data-pbt="light"] .pb-shot img.lt,[data-pbt="light"] .pb-hero>img.lt{clip-path:circle(150% at 100% 0%)}
+[data-pbt="light"] .pb-shot:not(.light),[data-pbt="light"] .pb-hero{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+[data-pbt="light"] .pb-shot:not(.light) .pics{box-shadow:0 0 0 1px var(--line)}
+[data-pbt="light"] .pb-shot figcaption{color:var(--muted)}
+[data-pbt="light"] .pb-shot figcaption b{color:var(--ink)}
+.pb-anim .pb-shot[data-rv] img.lt{transition:clip-path 1.1s var(--slow),transform 1.4s var(--slow) var(--d,0s)}
+.pb-anim .pb-shot[data-rv].in{transition:opacity var(--step) var(--slow) var(--d,0s),transform 1s var(--slow) var(--d,0s),background var(--step) var(--slow),box-shadow var(--step) var(--slow)}
+@media (prefers-reduced-motion:reduce){.pb-intro-fx{display:none!important}.pb-anim [data-rv]{opacity:1!important;transform:none!important}}
+/* Gurdham */
+.gd-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px);align-items:center;background:#E9ECF4;border-radius:28px;padding:clamp(28px,5vw,72px) clamp(20px,5vw,80px)}
+.gd-hero figure{margin:0}
+.gd-hero img{width:100%;height:auto;display:block;border-radius:28px;box-shadow:0 30px 60px -30px rgba(27,42,92,.45);pointer-events:none}
+.gd-hero figure:nth-child(2) img{transform:translateY(-6%)}
+.gd-scroll{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center;background:#fff;border-radius:28px;padding:clamp(24px,4vw,56px)}
+.gd-phone{width:100%;max-width:300px;justify-self:center;aspect-ratio:780/1688;border-radius:32px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 50px -26px rgba(16,41,44,.4)}
+.gd-phone img{width:100%;height:auto;display:block;pointer-events:none}
+.gd-phone.go img{animation:gdScroll 26s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes gdScroll{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(calc(-100% + var(--ph,600px)))}}
+.gd-scroll h3{font-size:var(--t-h3);font-weight:700;color:var(--ink);margin-top:10px}
+.gd-scroll ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.gd-scroll li{border-left:2px solid var(--line);padding-left:16px;color:var(--text)}
+.gd-scroll li b{color:var(--ink);font-weight:700}
+@media (max-width:900px){.gd-scroll{grid-template-columns:1fr}}
+@media (max-width:640px){.gd-hero{padding:20px 14px;gap:10px}.gd-hero img{border-radius:14px}}
+@media (prefers-reduced-motion:reduce){.gd-phone.go img{animation:none}}
+</style>
+<script>/* show the bee loader once per visit, and never for people who prefer less motion */try{if(/[?&]loader\b/.test(location.search)||!sessionStorage.getItem('sb-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-loading')}catch(e){}</script>
+</head>
+<body>
+<div class="loader" id="loader" role="status" aria-label="Loading the page">
+  <svg viewBox="0 0 560 260" aria-hidden="true">
+    <defs><mask id="lreveal" maskUnits="userSpaceOnUse"><path class="lmask" d="M10 236C90 250 150 214 170 170S150 96 112 116 96 196 176 200 330 150 360 96 452 40 512 44" pathLength="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;.78;.47;0;0" keyTimes="0;.22;.62;.94;1" calcMode="spline" keySplines=".5 0 .75 .75;0 0 1 1;.4 .2 .5 1;0 0 1 1" dur="5.6s" repeatCount="indefinite"/></path></mask></defs>
+    <path class="ltrail" d="M10 236C90 250 150 214 170 170S150 96 112 116 96 196 176 200 330 150 360 96 452 40 512 44" mask="url(#lreveal)"/>
+    <g><animateMotion path="M10 236C90 250 150 214 170 170S150 96 112 116 96 196 176 200 330 150 360 96 452 40 512 44" keyPoints="0;.22;.53;1;1" keyTimes="0;.22;.62;.94;1" calcMode="spline" keySplines=".5 0 .75 .75;0 0 1 1;.4 .2 .5 1;0 0 1 1" dur="5.6s" repeatCount="indefinite"/><g class="lbob"><image href="/assets/bee/bee.png" x="-28" y="-44" width="66" height="59"/></g></g>
+  </svg>
+  <p class="lword" id="lword" aria-live="polite"><span>Buzzing</span><i class="dots" aria-hidden="true"><b>.</b><b>.</b><b>.</b></i></p>
+</div>
+
+<div class="nav-wrap" id="nav">
+  <nav class="pill" aria-label="Main">
+    <a class="me" href="/"><img src="/assets/avatar.jpg" alt="" width="42" height="42" draggable="false" oncontextmenu="return false"><span>Sahib Kaur</span></a>
+    <div class="links"><a href="/#work" aria-current="page">Work</a><a href="/#about">About</a><a href="/doodles.html">Doodles</a><a href="/blog.html">Blog</a></div>
+    <a class="cta" href="/#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.6 13.4"/><path d="M21.5 2.5 14.6 21.5l-4-8.1-8.1-4z"/></svg>Contact me</a>
+  </nav>
+</div>
+
+<header class="wrap hero dhead" id="top">
+  <p class="label">Product design · Mobile app</p>
+  <h1>Gurdham, <i>explore Sikhi near you.</i></h1>
+  <p class="lead">A mobile app for finding gurdwaras nearby and getting to know each one: its history, the day's schedule, how to get there, and where to stay and eat on a visit.</p>
+  <p class="facts"><span><b>Role</b> UI/UX design</span><span><b>Platform</b> Mobile, with desktop designs</span><span><b>Languages</b> English and Gurmukhi</span></p>
+</header>
+
+<main class="sec paper dall" aria-label="Gurdham case study">
+ <div class="wrap pb">
+
+  <div class="gd-hero">
+    <figure><img src="/assets/gurdham/splash.webp" alt="Gurdham splash screen: Explore all the Gurudwaras near you" width="780" height="1688" fetchpriority="high" draggable="false" oncontextmenu="return false"></figure>
+    <figure><img src="/assets/gurdham/home.webp" alt="Home screen with featured gurdwaras, gurdwaras near you and suggestions based on your interests" width="780" height="1680" draggable="false" oncontextmenu="return false"></figure>
+    <figure><img src="/assets/gurdham/detail.webp" alt="Darbar Sahib page with a photo, tabs for About, Explore Map, History and Schedule, and a short introduction" width="780" height="1688" draggable="false" oncontextmenu="return false"></figure>
+  </div>
+
+  <section class="pb-ps" aria-label="The brief and the approach">
+    <div><p class="label">The brief</p><h2>Every gurdwara, close at hand.</h2>
+      <p>Help people find gurdwaras nearby, and know more than an address: the story of the place, when the day's prayers happen, and practical things like where to stay.</p></div>
+    <div><p class="label">The approach</p><h2>Find, learn, plan, in one place.</h2>
+      <p>Gurdham pairs simple ways of finding a gurdwara with one rich page for each, so history, schedule, directions, stays and langar sit together.</p></div>
+  </section>
+
+  <section class="pb-sec" aria-labelledby="gd1">
+    <div class="pb-intro"><div><p class="label">01 · Finding a gurdwara</p><h2 id="gd1">Three ways in.</h2></div>
+      <div class="pb-pair"><div><b>Browse</b><p>Home opens on featured gurdwaras, the ones near you, and picks based on your interests, with a row to explore by Patshahi.</p></div><div class="sol"><b>Search and map</b><p>Search by name, location, Patshahi or the year a gurdwara was built, with recent searches kept below. The map shows gurdwaras around your location.</p></div></div>
+    </div>
+    <div class="pb-phones">
+      <figure><img src="/assets/gurdham/home.webp" alt="Home screen with featured gurdwaras and gurdwaras near you" width="780" height="1680" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption><b>Browse</b></figcaption></figure>
+      <figure><img src="/assets/gurdham/search.webp" alt="Find Gurudwaras search with name, location, Patshahi and year built filters and a search history" width="780" height="1688" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption><b>Search</b></figcaption></figure>
+      <figure><img src="/assets/gurdham/maps.webp" alt="Map of gurdwaras around your location" width="780" height="1688" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption><b>Map</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pb-sec" aria-labelledby="gd2">
+    <div class="pb-intro"><div><p class="label">02 · One page per gurdwara</p><h2 id="gd2">Everything about a place, a tab away.</h2></div>
+      <div class="pb-pair"><div><b>The page</b><p>Each gurdwara opens with a photo and a line of Gurbani, then tabs for About, Explore Map, History, Schedule, Where to stay and Where to eat.</p></div><div class="sol"><b>Design choices</b><p>The tabs stay at the top as you move through the page, so it is always clear where you are. Schedules read as a timeline for the chosen month, with the current prayer picked out.</p></div></div>
+    </div>
+    <div class="gd-scroll">
+      <div class="gd-phone" id="gdp"><img src="/assets/gurdham/detail-full.webp" alt="The full Darbar Sahib page from top to bottom: about, map, history, schedule and places to stay and eat" width="780" height="7342" loading="lazy" draggable="false" oncontextmenu="return false"></div>
+      <div><p class="label">The whole page</p><h3>Darbar Sahib, top to bottom.</h3>
+        <ul><li><b>About</b>: a short introduction, with a line of Gurbani in Gurmukhi.</li><li><b>Explore Map</b>: the gurdwara and what is around it.</li><li><b>History</b>: the story of the place, with archive photos.</li><li><b>Schedule</b>: the day's prayers as a timeline.</li><li><b>Where to stay and eat</b>: nearby stays and langar halls, each with a link to the map.</li></ul></div>
+    </div>
+    <div class="pb-phones">
+      <figure><img src="/assets/gurdham/history.webp" alt="History tab with the story of Darbar Sahib and an archive photo" width="780" height="1688" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption><b>History</b></figcaption></figure>
+      <figure><img src="/assets/gurdham/schedule.webp" alt="Schedule tab showing prayer times as a timeline for the month of Bhadon" width="780" height="1688" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption><b>Schedule</b></figcaption></figure>
+      <figure><img src="/assets/gurdham/stay.webp" alt="Where to stay tab listing nearby stays with phone numbers and map links" width="780" height="1688" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption><b>Where to stay</b></figcaption></figure>
+      <figure><img src="/assets/gurdham/eat.webp" alt="Where to eat tab listing langar halls and food nearby" width="780" height="1688" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption><b>Where to eat</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pb-sec" aria-labelledby="gd3">
+    <div class="pb-intro"><div><p class="label">03 · Favourites</p><h2 id="gd3">Keep the places that matter.</h2></div>
+      <div class="pb-pair"><div><b>Empty state</b><p>Before anything is saved, the screen says what favourites are for and offers one clear way to start exploring.</p></div><div class="sol"><b>Saved</b><p>Saved gurdwaras sit in a simple list with their location, one tap from their page.</p></div></div>
+    </div>
+    <div class="pb-phones">
+      <figure><img src="/assets/gurdham/fav-empty.webp" alt="Empty favourites screen with a prompt to explore more gurdwaras" width="780" height="1688" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption><b>No favourites yet</b></figcaption></figure>
+      <figure><img src="/assets/gurdham/fav.webp" alt="Favourites list with Darbar Sahib saved" width="780" height="1688" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption><b>Saved gurdwaras</b></figcaption></figure>
+      <figure><img src="/assets/gurdham/splash.webp" alt="Gurdham splash screen" width="780" height="1688" loading="lazy" draggable="false" oncontextmenu="return false"><figcaption><b>Splash</b></figcaption></figure>
+    </div>
+  </section>
+
+  <div class="cs-cta">
+    <a class="btn solid" href="https://dribbble.com/shots/27698342-Gurdham-Explore-sikhi-near-you" target="_blank" rel="noopener">See it on Dribbble ↗</a>
+    <a class="btn ghost" href="/#contact">Talk about a project</a>
+  </div>
+
+  <p class="back"><a class="ln" href="/#work">Back to selected work</a></p>
+ </div>
+</main>
+
+<footer>
+  <div class="wrap fmeta">
+    <div><a class="logo" href="/" aria-label="Sahibee Designs, back to the portfolio"><svg class="bee-mark" viewBox="0 0 40 32" aria-hidden="true"><g color="#10292C"><path d="M5 21.5 1 23l4 1.5" fill="currentColor"/><ellipse cx="20" cy="22" rx="14" ry="9" fill="#F2C14E"/><path d="M16 13.3v17.4M23 13.1v17.8" stroke="currentColor" stroke-width="3.4"/><ellipse cx="20" cy="22" rx="14" ry="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="22" cy="9" rx="4.2" ry="6.6" fill="#fff" stroke="currentColor" stroke-width="2" transform="rotate(28 22 9)"/><ellipse cx="15.5" cy="9.5" rx="4.6" ry="7.2" fill="#fff" stroke="currentColor" stroke-width="2" transform="rotate(-26 15.5 9.5)"/><circle cx="29" cy="20.5" r="1.7" fill="currentColor"/></g></svg><span class="t"><b>Sahibee</b><span>Designs</span></span></a></div>
+    <div><b>Based in</b>Chandigarh, India</div>
+    <div><b>Writing</b><a href="/blog.html">Blog, coming soon</a></div>
+    <div><b>© 2026</b>Sahib Kaur</div>
+  </div>
+</footer>
+
+<script>
+  // tuck the nav into a floating pill once the page scrolls
+  (function(){
+    var nav=document.getElementById('nav');
+    function onScroll(){ nav.classList.toggle('tucked', window.scrollY > 40); }
+    onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  })();
+</script>
+<script>
+  // hide the loader once the page has loaded (shown for at least one flight, at most 6s)
+  (function(){
+    var root=document.documentElement; if(!root.classList.contains('is-loading')) return;
+    var l=document.getElementById('loader'), done=false;
+    // playful status words, in the spirit of the bee and the doodles
+    var words=['Buzzing','Gathering nectar','Pollinating pixels','Sketching a few ideas','Warming the honey','Tidying the hive','Sharpening pencils','Almost there'];
+    var w=document.querySelector('#lword span'), i=0;
+    var spin=setInterval(function(){ w.classList.add('swap'); setTimeout(function(){ i=(i+1)%words.length; w.textContent=words[i]; w.classList.remove('swap'); },350); },1800);
+    if(/[?&]loader\b/.test(location.search)) return; // ?loader keeps it on screen for previewing
+    function hide(){ if(done) return; done=true; l.classList.add('out');
+      clearInterval(spin);
+      setTimeout(function(){ root.classList.remove('is-loading'); try{sessionStorage.setItem('sb-seen','1')}catch(e){} },500); }
+    window.addEventListener('load',function(){ setTimeout(hide,Math.max(0,3000-performance.now())); });
+    setTimeout(hide,6000);
+  })();
+</script>
+<script>
+  // reveals on scroll, siblings a beat apart, and the long page scrolls itself while in view
+  (function(){
+    var root=document.documentElement;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+    root.classList.add('pb-anim');
+    function ready(fn){ if(!root.classList.contains('is-loading')) return fn();
+      var mo=new MutationObserver(function(){ if(!root.classList.contains('is-loading')){ mo.disconnect(); fn(); } });
+      mo.observe(root,{attributes:true,attributeFilter:['class']}); }
+    var sel='.gd-hero figure,.pb-ps>div,.pb-intro>div:first-child,.pb-pair>div,.pb-phones figure,.gd-scroll>*,.cs-cta,.back';
+    document.querySelectorAll(sel).forEach(function(el){ var i=Array.prototype.indexOf.call(el.parentNode.children,el); el.setAttribute('data-rv',''); el.style.setProperty('--d',(Math.min(i,5)*0.09)+'s'); });
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    ready(function(){ document.querySelectorAll('[data-rv]').forEach(function(el){ io.observe(el); }); });
+    var p=document.getElementById('gdp');
+    if(p){ var size=function(){ p.style.setProperty('--ph',p.clientHeight+'px'); }; size(); addEventListener('resize',size);
+      new IntersectionObserver(function(es){ p.classList.toggle('go',es[0].isIntersecting); },{threshold:.4}).observe(p); }
+  })();
+</script>
+</body>
+</html>
