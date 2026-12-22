@@ -1,0 +1,1 @@
+.plinth,.frame,.illustrated .stage{touch-action:pan-y pinch-zoom}@media(max-width:800px){h2,.chapter h2{font-size:clamp(27px,7.4vw,36px);font-weight:400;line-height:1.12;letter-spacing:-.038em}p{font-size:16px;line-height:1.52}figure .steps button,figure .arrows button,figure .expand{height:44px;width:44px}}
